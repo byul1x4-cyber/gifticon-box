@@ -293,11 +293,6 @@ main{padding:14px 14px 0}
 .dt-photo img{width:100%;max-height:44dvh;object-fit:contain;background:#fbf8f5}
 .dt-photo .noimg{color:#c9bdb6;padding:44px 0;display:grid;place-items:center;gap:8px;font-size:12px;font-weight:600}
 .dt-photo .noimg svg{width:34px;height:34px}
-.dt-photo .zoom-tag{
-  position:absolute;right:10px;top:10px;background:rgba(42,35,33,.74);color:#fff;
-  font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;display:flex;align-items:center;gap:4px;
-}
-.dt-photo .zoom-tag svg{width:13px;height:13px}
 .dt-main{padding:14px 16px 4px}
 .dt-brandrow{display:flex;align-items:center;gap:7px;margin-bottom:4px}
 .dt-brand{font-size:12px;font-weight:800;color:var(--coral)}

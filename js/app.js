@@ -371,7 +371,7 @@
       : d === 0 ? '오늘까지'
       : d + '일 남음';
     var photo = it.photo
-      ? '<div class="dt-photo" id="dtPhoto"><img src="' + it.photo + '" alt="' + esc(it.name) + ' 사진"><span class="zoom-tag"><svg><use href="#i-sun"/></svg>밝게 크게 보기</span></div>'
+      ? '<div class="dt-photo" id="dtPhoto"><img src="' + it.photo + '" alt="' + esc(it.name) + ' 사진"></div>'
       : '<div class="dt-photo" id="dtPhoto"><div class="noimg"><svg><use href="#i-gift"/></svg>등록된 사진이 없어요</div></div>';
     var barcodeBlock = it.barcode
       ? '<div class="dt-barcode"><span class="bc-num">' + esc(it.barcode) + '</span>' +
