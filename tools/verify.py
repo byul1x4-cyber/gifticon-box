@@ -162,6 +162,7 @@ async def main():
             scan_bg = await page.eval_on_selector("#scanView", "e=>getComputedStyle(e).backgroundColor")
             log(scan_vis and scan_bc.strip() == "123456789012", "매장 스캔 모드 표시/바코드", scan_bc)
             log(scan_bg == "rgb(255, 255, 255)", "스캔 모드 흰 배경", scan_bg)
+            await page.wait_for_timeout(2400)
             await page.screenshot(path=os.path.join(SHOTS, "05-scan.png"))
             await page.click("#scanClose")
             await page.wait_for_timeout(400)
