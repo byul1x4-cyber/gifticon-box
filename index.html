@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>🎁 샛별 기프티콘 보관함</title>
+<meta name="description" content="기프티콘 사진과 바코드를 내 폰에만 저장하는 보관함. 만료 임박 순 정렬, 매장 스캔 모드, JSON 백업.">
+<meta name="theme-color" content="#fff9f6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="기프티콘">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-backup" viewBox="0 0 24 24"><path d="M12 3v9m0 0 3.5-3.5M12 12 8.5 8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 5.5H7A1.5 1.5 0 0 0 5.5 7v8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.8v2.2M12 19v2.2M2.8 12H5m14 0h2.2M5.5 5.5 7 7m10 10 1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7H5V3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 7a8 8 0 1 1-1.3 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-1 9.5-9.5a2.1 2.1 0 0 0-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 6.5 4 4" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.8 12.2A1.5 1.5 0 0 0 8.8 20.5h6.4a1.5 1.5 0 0 0 1.5-1.3L17.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 11v6M13.5 11v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 9.5h16V20H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 7h18v3H3zM12 7v13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7S10.6 3 8.2 3a2.2 2.2 0 0 0 0 4M12 7s1.4-4 3.8-4a2.2 2.2 0 0 1 0 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="appbar">
+    <div class="appbar-in">
+      <div class="logo" aria-hidden="true">
+        <svg><use href="#i-gift"/></svg>
+      </div>
+      <div class="titles">
+        <h1>샛별 기프티콘 보관함</h1>
+        <p>사진·바코드 모두 내 폰에만 저장</p>
+      </div>
+      <button class="icon-btn" id="btnBackup" aria-label="백업 및 복원" title="백업 및 복원">
+        <svg><use href="#i-backup"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="summary" aria-label="보관함 요약">
+      <div class="sum-card sum-avail">
+        <b id="sumAvail">0</b>
+        <span>사용 가능</span>
+      </div>
+      <div class="sum-card sum-soon" id="sumSoonCard">
+        <b id="sumSoon">0</b>
+        <span>7일 내 임박</span>
+      </div>
+      <div class="sum-card sum-today">
+        <b id="sumToday">--.--</b>
+        <span id="sumTodayDow">오늘</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="보관함 구분">
+      <button class="tab is-on" role="tab" data-tab="active" aria-selected="true">사용 가능</button>
+      <button class="tab" role="tab" data-tab="used" aria-selected="false">사용 완료</button>
+    </nav>
+
+    <div class="toolbar">
+      <div class="searchbox">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="상품명이나 브랜드로 찾기" autocomplete="off" enterkeyhint="search" aria-label="검색">
+        <button class="clear-btn" id="searchClear" aria-label="검색어 지우기" hidden>
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="카테고리"></div>
+      <div class="seg" id="usedSeg" hidden role="tablist" aria-label="사용 완료 구분">
+        <button class="seg-btn is-on" data-used="all">전체</button>
+        <button class="seg-btn" data-used="used">사용 완료</button>
+        <button class="seg-btn" data-used="expired">기한 만료</button>
+      </div>
+    </div>
+
+    <section id="list" class="list" aria-live="polite"></section>
+    <p class="footnote" id="footnote"></p>
+  </main>
+
+  <button class="fab" id="btnAdd" aria-label="기프티콘 추가">
+    <svg><use href="#i-plus"/></svg>
+    <span>추가</span>
+  </button>
+</div>
+
+<!-- 추가 / 수정 시트 -->
+<div class="sheet-root" id="formSheet" hidden>
+  <div class="sheet-backdrop" data-close="form"></div>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <header class="sheet-head">
+      <button class="txt-btn" id="formCancel" type="button">취소</button>
+      <h2 id="formTitle">기프티콘 추가</h2>
+      <button class="txt-btn strong" id="formSave" type="button">저장</button>
+    </header>
+    <div class="sheet-body">
+      <label class="photo-pick" id="photoPick">
+        <input type="file" accept="image/*" id="photoInput" hidden>
+        <div class="photo-empty" id="photoEmpty">
+          <span class="pe-icon"><svg><use href="#i-cam"/></svg></span>
+          <b>기프티콘 사진 올리기</b>
+          <small>사진첩에서 고르거나 바로 찍을 수 있어요</small>
+        </div>
+        <img id="photoPreview" alt="기프티콘 미리보기" hidden>
+        <span class="photo-change" id="photoChange" hidden>사진 바꾸기</span>
+      </label>
+      <div class="ocr-note" id="ocrNote" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="ocrText">사진에서 글자를 읽는 중…</span>
+      </div>
+
+      <div class="field">
+        <label for="fName">상품명 <em>*</em></label>
+        <input id="fName" type="text" placeholder="예: 아이스 카페 아메리카노 T" autocomplete="off" enterkeyhint="next">
+      </div>
+      <div class="field">
+        <label for="fBrand">브랜드</label>
+        <input id="fBrand" type="text" placeholder="예: 스타벅스" autocomplete="off" enterkeyhint="next" list="brandList">
+        <datalist id="brandList"></datalist>
+      </div>
+      <div class="field">
+        <label>카테고리</label>
+        <div class="cat-pick" id="fCats" role="radiogroup" aria-label="카테고리"></div>
+      </div>
+      <div class="field">
+        <label for="fExpiry">만료일 <em>*</em></label>
+        <input id="fExpiry" type="date" inputmode="numeric">
+        <p class="hint" id="expiryHint"></p>
+      </div>
+      <div class="field">
+        <label for="fBarcode">바코드 번호</label>
+        <input id="fBarcode" type="text" inputmode="numeric" placeholder="숫자만 입력 (선택)" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="fMemo">메모 / 잔액</label>
+        <textarea id="fMemo" rows="2" placeholder="예: 잔액 4,200원 · 남편 생일 선물" enterkeyhint="done"></textarea>
+      </div>
+      <p class="form-warn" id="formWarn" hidden></p>
+      <div class="form-pad"></div>
+    </div>
+  </section>
+</div>
+
+<!-- 상세 시트 -->
+<div class="sheet-root" id="detailSheet" hidden>
+  <div class="sheet-backdrop" data-close="detail"></div>
+  <section class="sheet sheet-detail" role="dialog" aria-modal="true" aria-labelledby="dtName">
+    <header class="sheet-head">
+      <button class="txt-btn" id="detailClose" type="button">닫기</button>
+      <h2 id="detailHeadTitle">기프티콘 정보</h2>
+      <span class="head-spacer"></span>
+    </header>
+    <div class="sheet-body" id="detailBody"></div>
+  </section>
+</div>
+
+<!-- 백업 시트 -->
+<div class="sheet-root" id="backupSheet" hidden>
+  <div class="sheet-backdrop" data-close="backup"></div>
+  <section class="sheet sheet-plain" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <header class="sheet-head">
+      <span class="head-spacer"></span>
+      <h2 id="backupTitle">백업 · 복원</h2>
+      <button class="txt-btn" id="backupClose" type="button">닫기</button>
+    </header>
+    <div class="sheet-body">
+      <div class="card-note">
+        <b>내 폰 안에만 저장돼요</b>
+        <p>기프티콘 사진과 번호는 이 브라우저의 저장소(IndexedDB)에만 들어가고, 어디로도 전송되지 않아요. 브라우저 기록을 지우거나 기기를 바꾸면 사라지니 가끔 백업해 두세요.</p>
+      </div>
+      <div class="backup-stats" id="backupStats"></div>
+      <button class="btn btn-primary btn-block" id="btnExport" type="button">
+        <svg><use href="#i-backup"/></svg> JSON으로 백업 내보내기
+      </button>
+      <button class="btn btn-ghost btn-block" id="btnImport" type="button">
+        <svg><use href="#i-undo"/></svg> 백업 파일 불러오기
+      </button>
+      <input type="file" id="importInput" accept=".json,application/json" hidden>
+      <div class="ios-tip" id="iosTip">
+        <b>홈 화면에 추가하면 앱처럼</b>
+        <p>사파리 하단 <span class="share-ico">↑</span> 공유 버튼 → <b>홈 화면에 추가</b>를 누르면 전체 화면 앱처럼 열려요.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 매장 스캔 모드 -->
+<div class="scan" id="scanView" hidden>
+  <div class="scan-top">
+    <span>매장 스캔 모드</span>
+    <button id="scanClose" type="button" aria-label="스캔 모드 닫기">닫기</button>
+  </div>
+  <div class="scan-img" id="scanImgWrap"><img id="scanImg" alt="기프티콘 원본"></div>
+  <div class="scan-foot">
+    <div class="scan-barcode" id="scanBarcode"></div>
+    <p class="scan-tip">화면 밝기를 최대로 올리고 계산대에 보여 주세요</p>
+  </div>
+</div>
+
+<!-- 확인 대화상자 -->
+<div class="sheet-root dialog-root" id="confirmDialog" hidden>
+  <div class="sheet-backdrop" data-close="confirm"></div>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle">
+    <h3 id="cfTitle">확인</h3>
+    <p id="cfMsg"></p>
+    <div class="dialog-btns">
+      <button id="cfNo" type="button">취소</button>
+      <button id="cfYes" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/db.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
