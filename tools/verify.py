@@ -119,6 +119,7 @@ async def main():
             log(avail.strip() == "4", "요약: 사용 가능 4장", avail)
             log(soon.strip() == "2", "요약: 7일 내 임박 2장", soon)
             log(len(today.strip()) == 5, "요약: 오늘 날짜 표시", today + " / " + await page.inner_text("#sumTodayDow"))
+            await page.wait_for_timeout(2400)
             await page.screenshot(path=os.path.join(SHOTS, "03-list.png"))
 
             # 5) D-day 배지 색상
@@ -147,6 +148,7 @@ async def main():
             await page.wait_for_timeout(600)
             detail = await page.inner_text("#detailBody")
             log("아이스 카페 아메리카노 T" in detail and "123456789012" in detail, "상세 모달: 상품/바코드 표시", detail[:120].replace("\n", " | "))
+            await page.wait_for_timeout(600)
             await page.screenshot(path=os.path.join(SHOTS, "04-detail.png"))
             await page.click('[data-act="copy"]')
             await page.wait_for_timeout(350)
@@ -175,6 +177,7 @@ async def main():
             await page.click('.tab[data-tab="used"]')
             await page.wait_for_timeout(450)
             log(await page.locator(".gcard").count() == 1, "'사용 완료' 탭에 1장", await page.locator(".gcard").count())
+            await page.wait_for_timeout(2400)
             await page.screenshot(path=os.path.join(SHOTS, "06-used-tab.png"))
 
             # 10) 사용 취소(되돌리기)
@@ -226,6 +229,7 @@ async def main():
                 "JSON 백업 다운로드", {"filename": dl.suggested_filename, "count": data.get("count")})
             has_photo = all(x.get("photo", "").startswith("data:image/") for x in data["items"])
             log(has_photo, "백업에 이미지 Base64 포함")
+            await page.wait_for_timeout(2200)
             await page.screenshot(path=os.path.join(SHOTS, "07-backup.png"))
             await page.click("#backupClose")
             await page.wait_for_timeout(400)
